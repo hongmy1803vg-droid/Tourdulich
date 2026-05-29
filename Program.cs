@@ -54,4 +54,21 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+// ---- CHÈN THÊM ĐOẠN NÀY VÀO NGAY TRƯỚC APP.RUN(); ----
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var context = services.GetRequiredService<ApplicationDbContext>();
+        context.Database.Migrate(); // Tự động chạy Migration để tạo bảng trên Railway khi web khởi động
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Có lỗi xảy ra khi tự động tạo database.");
+    }
+}
+// -----------------------------------------------------
+
 app.Run();
