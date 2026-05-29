@@ -1,0 +1,73 @@
+﻿@model QUANLYDULICH.Models.Tour
+
+@{
+    ViewData["Title"] = "Thêm Tour";
+}
+
+<h2 class="mb-3">🌍 Thêm Tour Du Lịch</h2>
+
+<form asp-action="Create" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group mb-2">
+        <label>Tên Tour</label>
+        <input asp-for="TenTour" class="form-control" />
+        <span asp-validation-for="TenTour" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Mô tả</label>
+        <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="MoTa" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Giá</label>
+        <input asp-for="Gia" type="number" class="form-control" />
+        <span asp-validation-for="Gia" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Địa điểm</label>
+        <input asp-for="DiaDiem" class="form-control" />
+        <span asp-validation-for="DiaDiem" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Loại Tour</label>
+        <input asp-for="LoaiTour" class="form-control" />
+        <span asp-validation-for="LoaiTour" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Yêu cầu Visa</label>
+        <select asp-for="YeuCauVisa" class="form-control">
+            <option value="false">Không</option>
+            <option value="true">Có</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Thông tin Visa</label>
+        <textarea asp-for="ThongTinVisa" class="form-control" rows="2"></textarea>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Hình ảnh (link)</label>
+        <input asp-for="HinhAnh" class="form-control" placeholder="/images/tour.jpg hoặc link ảnh" />
+        <span asp-validation-for="HinhAnh" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">💾 Lưu</button>
+    <a asp-action="Index" class="btn btn-secondary">⬅ Quay lại</a>
+
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

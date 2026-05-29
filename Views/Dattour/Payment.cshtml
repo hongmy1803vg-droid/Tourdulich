@@ -1,0 +1,62 @@
+﻿@model QUANLYDULICH.Models.DatTour
+
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-5 rounded-4">
+
+        <h2 class="mb-4 text-primary">
+            Thanh toán tour
+        </h2>
+
+        <h4>@Model.Tour?.TenTour</h4>
+
+        <hr />
+
+        <p>
+            <strong>Mã đơn:</strong>
+            @Model.MaDatTour
+        </p>
+
+        <p>
+            <strong>Khách hàng:</strong>
+            @Model.HoTen
+        </p>
+
+        <p>
+            <strong>Số người:</strong>
+            @Model.SoNguoi
+        </p>
+
+        <p>
+            <strong>Tổng tiền:</strong>
+            <span class="text-danger fs-4 fw-bold">
+                @Model.TongTien.ToString("N0") đ
+            </span>
+        </p>
+
+        <hr />
+
+        <h5 class="mb-3">
+            Quét QR để thanh toán
+        </h5>
+        <img src="https://img.vietqr.io/image/MB-09999999990409-compact2.png?amount=@Model.TongTien&addInfo=@Model.MaDatTour"
+             style="width:300px" />
+
+        <div class="mt-4">
+
+            <a asp-action="Success"
+               asp-route-id="@Model.Id"
+               class="btn btn-success btn-lg">
+
+                Tôi đã thanh toán
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - QUANLYDULICH</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        /* ===== BACKGROUND ===== */
+        body {
+            background: url('/images/bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.4);
+                z-index: 0;
+            }
+
+        /* ===== NAVBAR GLASS ===== */
+        .navbar {
+            background: rgba(255, 255, 255, 0.8) !important;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #0d6efd !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-container {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            margin-top: 30px;
+        }
+
+        main {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-register {
+            background: linear-gradient(45deg, #0d6efd, #00c6ff);
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+            .btn-register:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(13, 110, 253, 0.4);
+                color: white;
+            }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: relative;
+            z-index: 2;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+        (function(){
+        var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+        s1.async=true;
+        s1.src='https://embed.tawk.to/6a1364ccd15b551c346eaca4/1jpds3gk4';
+       
+        s1.setAttribute('crossorigin','*');
+        s0.parentNode.insertBefore(s1,s0);
+        })();
+    </script>
+    <!--End of Tawk.to Script-->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-map-marked-alt me-2"></i>HAPPY TRAVEL
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link fw-bold text-dark" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Tour" asp-action="Index">Tours</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <span class="fw-bold text-primary">
+                                <i class="fas fa-user-circle me-1"></i>
+                                Xin chào, @User.Identity.Name
+                            </span>
+                            <a asp-controller="DatTour"
+                               asp-action="MyBookings"
+                               class="my-booking-btn">
+
+                                <i class="fas fa-suitcase-rolling"></i>
+                                Tour đã đặt
+
+                            </a>
+
+                            <style>
+
+                                .my-booking-btn {
+                                    display: inline-flex;
+                                    align-items: center;
+                                    gap: 10px;
+                                    padding: 12px 24px;
+                                    background: linear-gradient(135deg,#1565ff,#42a5f5);
+                                    color: white !important;
+                                    border-radius: 50px;
+                                    text-decoration: none;
+                                    font-weight: bold;
+                                    font-size: 16px;
+                                    box-shadow: 0 8px 20px rgba(21,101,255,0.25);
+                                    transition: 0.3s;
+                                }
+
+                                    .my-booking-btn:hover {
+                                        transform: translateY(-3px) scale(1.03);
+                                        box-shadow: 0 12px 28px rgba(21,101,255,0.35);
+                                        background: linear-gradient(135deg,#0d47a1,#1976d2);
+                                    }
+
+                                    .my-booking-btn i {
+                                        font-size: 18px;
+                                    }
+
+                            </style>
+                            <a class="btn btn-outline-danger rounded-pill px-4 fw-bold"
+                               asp-controller="Account"
+                               asp-action="Logout">
+                                <i class="fas fa-sign-out-alt me-1"></i>
+                                Đăng xuất
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="nav-link text-primary fw-bold px-3"
+                               asp-controller="Account"
+                               asp-action="Login">
+                                <i class="fas fa-sign-in-alt me-1"></i>
+                                Đăng nhập
+                            </a>
+
+                            <a class="btn btn-register rounded-pill px-4 fw-bold shadow-sm"
+                               asp-controller="Account"
+                               asp-action="Register">
+                                Đăng ký
+                            </a>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid main-container px-4">
+        <main role="main" class="animate__animated animate__fadeIn">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="text-center mt-5">
+        <div class="container-fluid px-4">
+            <p class="mb-0 text-dark fw-bold">&copy; 2026 - <span class="text-primary">QUANLYDULICH</span> - HONG MY HUTECH</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

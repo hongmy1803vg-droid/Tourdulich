@@ -1,0 +1,44 @@
+﻿@model QUANLYDULICH.Models.Tour
+
+@{
+    ViewData["Title"] = "Delete Tour";
+}
+
+<h2>Xóa Tour</h2>
+
+<h4>Bạn có chắc chắn muốn xóa tour này không?</h4>
+
+<div class="card" style="padding:20px; border:1px solid red;">
+
+    <p><b>Mã Tour:</b> @Model.TourId</p>
+
+    <p><b>Tên Tour:</b> @Model.TenTour</p>
+
+    <p><b>Mô tả:</b> @Model.MoTa</p>
+
+    <p><b>Giá:</b> @Model.Gia</p>
+
+    <p><b>Địa điểm:</b> @Model.DiaDiem</p>
+
+    <p><b>Loại tour:</b> @Model.LoaiTour</p>
+
+    <p>
+        <b>Yêu cầu Visa:</b>
+        @(Model.YeuCauVisa ? "Có" : "Không")
+    </p>
+
+    <p><b>Thông tin Visa:</b> @Model.ThongTinVisa</p>
+
+</div>
+
+<br />
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+
+    <!-- ID hidden để xóa đúng record -->
+    <input type="hidden" asp-for="TourId" />
+
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

@@ -1,0 +1,836 @@
+﻿@model QUANLYDULICH.Models.DatTour
+@using QUANLYDULICH.Models
+
+@{
+    ViewData["Title"] = "Đặt Tour";
+
+    var tour = ViewBag.Tour as Tour;
+}
+
+@if (tour == null)
+{
+    <div class="container mt-5">
+        <h2>Không tìm thấy tour</h2>
+    </div>
+    return;
+}
+
+<style>
+    .month-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .month-btn {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 12px;
+        background: #eee;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .month-btn.active {
+            background: #1565ff;
+            color: white;
+        }
+
+    .month-content {
+        display: none;
+        margin-top: 20px;
+    }
+
+        .month-content.active {
+            display: block;
+        }
+
+    .tour-date-card {
+        border: 2px solid #ddd;
+        border-radius: 15px;
+        padding: 18px;
+        margin-bottom: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .tour-date-card:hover {
+            border-color: #1565ff;
+        }
+
+        .tour-date-card.selected {
+            background: #1565ff;
+            color: white;
+            border-color: #1565ff;
+        }
+
+    body {
+        background: #f5f5f5;
+        font-family: Arial;
+    }
+
+    .booking-page {
+        max-width: 1400px;
+        margin: 40px auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+    }
+
+    .left-section,
+    .right-section {
+        background: white;
+        border-radius: 25px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .tour-image {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        border-radius: 20px;
+        margin-bottom: 25px;
+    }
+
+    .tour-title {
+        font-size: 36px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .tour-location {
+        color: #666;
+        margin-bottom: 25px;
+        font-size: 18px;
+    }
+
+    .tour-price-box {
+        background: #f8fbff;
+        border: 2px solid #1565ff;
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 30px;
+    }
+
+    .tour-price {
+        color: #1565ff;
+        font-size: 42px;
+        font-weight: bold;
+    }
+
+    .price-note {
+        color: #777;
+        margin-top: 5px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-top: 25px;
+    }
+
+    .info-item {
+        background: #fafafa;
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+        .info-item h5 {
+            margin-bottom: 10px;
+            color: #1565ff;
+        }
+
+    .booking-form {
+        margin-top: 35px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+    .form-control {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #ddd;
+        font-size: 15px;
+    }
+
+        .form-control:focus {
+            border-color: #1565ff;
+            outline: none;
+            box-shadow: 0 0 10px rgba(21,101,255,0.15);
+        }
+
+    .text-danger {
+        color: red;
+        font-size: 14px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 16px;
+        border: none;
+        border-radius: 50px;
+        background: #e53935;
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 15px;
+    }
+
+        .btn-submit:hover {
+            background: #c62828;
+            transform: translateY(-2px);
+        }
+
+    .sidebar-box {
+        position: sticky;
+        top: 30px;
+    }
+
+    .sidebar-price {
+        font-size: 46px;
+        color: #1565ff;
+        font-weight: bold;
+    }
+
+    .sidebar-note {
+        margin-bottom: 30px;
+        color: #777;
+    }
+
+    .sidebar-info {
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .sidebar-label {
+        color: #666;
+    }
+
+    .sidebar-value {
+        font-weight: bold;
+    }
+
+    .payment-methods {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .payment-card {
+        border: 2px solid #ddd;
+        border-radius: 15px;
+        padding: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+        .payment-card:hover {
+            border-color: #1565ff;
+        }
+
+        .payment-card input {
+            margin-right: 10px;
+        }
+
+        .payment-card:has(input:checked) {
+            border-color: #1565ff;
+            background: #eef4ff;
+        }
+
+</style>
+
+<div class="booking-page">
+
+    <!-- LEFT -->
+
+    <div class="left-section">
+
+        <img src="@tour.HinhAnh"
+             class="tour-image"
+             alt="@tour.TenTour">
+
+        <div class="tour-title">
+            @tour.TenTour
+        </div>
+
+        <div class="tour-location">
+            <i class="fas fa-location-dot text-danger"></i>
+            @tour.DiaDiem
+        </div>
+
+        <div class="tour-price-box">
+
+            <div class="tour-price">
+                @tour.Gia.ToString("N0") đ
+            </div>
+
+            <div class="price-note">
+                Giá dành cho 1 khách
+            </div>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <h5>Loại tour</h5>
+                    <div>@tour.LoaiTour</div>
+                </div>
+
+                <div class="info-item">
+                    <h5>Yêu cầu Visa</h5>
+                    <div>
+                        @(tour.YeuCauVisa ? "Có yêu cầu Visa" : "Không cần Visa")
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+
+        <div class="booking-form">
+
+            <h3 class="mb-4">
+                Thông tin đặt tour
+            </h3>
+
+            <form asp-action="Create" method="post">
+
+                <input type="hidden" asp-for="TourId" value="@tour.TourId" />
+
+                <input type="hidden"
+                       asp-for="DonGia"
+                       value="@tour.Gia" />
+
+                <div class="form-group">
+                    <label>Họ và tên</label>
+                    <input asp-for="HoTen"
+                           class="form-control" />
+
+                    <span asp-validation-for="HoTen"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+
+                    <input asp-for="SoDienThoai"
+                           class="form-control" />
+
+                    <span asp-validation-for="SoDienThoai"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+
+                    <label>Email</label>
+
+                    <input asp-for="Email"
+                           class="form-control" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+
+                </div>
+
+                
+
+                
+
+                    <div class="form-group">
+
+                        <label class="fw-bold mb-3">
+                            Chọn lịch khởi hành
+                        </label>
+
+                        <!-- TABS -->
+
+                        <div class="month-tabs">
+
+                            <button type="button"
+                                    class="month-btn active"
+                                    data-target="month1">
+                                Tháng @DateTime.Now.Month
+                            </button>
+
+                            <button type="button"
+                                    class="month-btn"
+                                    data-target="month2">
+                                Tháng @DateTime.Now.AddMonths(1).Month
+                            </button>
+
+                            <button type="button"
+                                    class="month-btn"
+                                    data-target="month3">
+                                Tháng @DateTime.Now.AddMonths(2).Month
+                            </button>
+
+                        </div>
+
+                        <!-- THÁNG 1 -->
+
+                        <div class="month-content active" id="month1">
+
+                            <div class="tour-date-card"
+                                 data-date="2026-05-20">
+
+                                <div>
+                                    <strong>
+                                        20/@DateTime.Now.Month/2026
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    Còn 12 chỗ
+                                </div>
+
+                            </div>
+
+                            <div class="tour-date-card"
+                                 data-date="2026-05-24">
+
+                                <div>
+                                    <strong>
+                                        24/@DateTime.Now.Month/2026
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    Còn 8 chỗ
+                                </div>
+
+                            </div>
+
+                            <div class="tour-date-card"
+                                 data-date="2026-05-29">
+
+                                <div>
+                                    <strong>
+                                        29/@DateTime.Now.Month/2026
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    Còn 5 chỗ
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- THÁNG 2 -->
+
+                        <div class="month-content" id="month2">
+
+                            <div class="tour-date-card"
+                                 data-date="2026-06-05">
+
+                                <div>
+                                    <strong>
+                                        05/@DateTime.Now.AddMonths(1).Month/2026
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    Còn 10 chỗ
+                                </div>
+
+                            </div>
+
+                            <div class="tour-date-card"
+                                 data-date="2026-06-15">
+
+                                <div>
+                                    <strong>
+                                        15/@DateTime.Now.AddMonths(1).Month/2026
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    Còn 7 chỗ
+                                </div>
+
+                            </div>
+
+                            <div class="tour-date-card"
+                                 data-date="2026-06-22">
+
+                                <div>
+                                    <strong>
+                                        22/@DateTime.Now.AddMonths(1).Month/2026
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    Còn 14 chỗ
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- THÁNG 3 -->
+
+                        <div class="month-content" id="month3">
+
+                            <div class="tour-date-card"
+                                 data-date="2026-07-03">
+
+                                <div>
+                                    <strong>
+                                        03/@DateTime.Now.AddMonths(2).Month/2026
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    Còn 9 chỗ
+                                </div>
+
+                            </div>
+
+                            <div class="tour-date-card"
+                                 data-date="2026-07-14">
+
+                                <div>
+                                    <strong>
+                                        14/@DateTime.Now.AddMonths(2).Month/2026
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    Còn 11 chỗ
+                                </div>
+
+                            </div>
+
+                            <div class="tour-date-card"
+                                 data-date="2026-07-25">
+
+                                <div>
+                                    <strong>
+                                        25/@DateTime.Now.AddMonths(2).Month/2026
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    Còn 6 chỗ
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    <!-- INPUT ẨN -->
+
+                    <input asp-for="NgayKhoiHanh"
+                           type="hidden"
+                           id="ngayKhoiHanhInput" />
+
+                    <span asp-validation-for="NgayKhoiHanh"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Số người</label>
+
+                    <input asp-for="SoNguoi"
+                           type="number"
+                           min="1"
+                           class="form-control"
+                           id="soNguoi" />
+
+                    <span asp-validation-for="SoNguoi"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Ghi chú</label>
+
+                    <textarea asp-for="GhiChu"
+                              class="form-control"
+                              rows="4"></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Tổng tiền</label>
+
+                    <input asp-for="TongTien"
+                           type="hidden"
+                           id="tongTienHidden" />
+
+                    <input type="text"
+                           class="form-control"
+                           id="tongTien"
+                           readonly />
+
+                </div>
+                <div class="form-group">
+
+                    <label>
+                        Phương thức thanh toán
+                    </label>
+
+                    <div class="payment-methods">
+
+                        <label class="payment-card">
+
+                            <input asp-for="PhuongThucThanhToan"
+                                   type="radio"
+                                   value="Tiền mặt" />
+
+                            💵 Thanh toán tiền mặt
+
+                        </label>
+
+                        <label class="payment-card">
+
+                            <input asp-for="PhuongThucThanhToan"
+                                   type="radio"
+                                   value="Chuyển khoản" />
+
+                            🏦 Chuyển khoản ngân hàng
+
+                        </label>
+
+                        <label class="payment-card">
+
+                            <input asp-for="PhuongThucThanhToan"
+                                   type="radio"
+                                   value="MoMo" />
+
+                            📱 Ví điện tử MoMo
+
+                        </label>
+
+                    </div>
+
+                    <span asp-validation-for="PhuongThucThanhToan"
+                          class="text-danger"></span>
+
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    XÁC NHẬN ĐẶT TOUR
+                </button>
+             
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+ 
+
+    <div class="right-section">
+
+        <div class="sidebar-box">
+
+            <div class="sidebar-price">
+                @tour.Gia.ToString("N0") đ
+            </div>
+
+            <div class="sidebar-note">
+                / khách
+            </div>
+
+            <div class="sidebar-info">
+                <div class="sidebar-label">
+                    Địa điểm
+                </div>
+
+                <div class="sidebar-value">
+                    @tour.DiaDiem
+                </div>
+            </div>
+            <div class="sidebar-info">
+
+                <div class="sidebar-label">
+                    Ngày khởi hành
+                </div>
+
+                <div class="sidebar-value"
+                     id="selectedDateText">
+
+                    Chưa chọn
+
+                </div>
+
+            </div>
+            <div class="sidebar-info">
+                <div class="sidebar-label">
+                    Loại tour
+                </div>
+
+                <div class="sidebar-value">
+                    @tour.LoaiTour
+                </div>
+            </div>
+
+            <div class="sidebar-info">
+                <div class="sidebar-label">
+                    Giá tour
+                </div>
+
+                <div class="sidebar-value text-primary">
+                    @tour.Gia.ToString("N0") đ
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+
+        const giaTour =
+            Number("@tour.Gia".replace(",", "."));
+
+        const soNguoiInput =
+            document.getElementById("soNguoi");
+
+        const tongTienInput =
+            document.getElementById("tongTien");
+
+        function tinhTongTien() {
+
+            let soNguoi =
+                parseInt(soNguoiInput.value) || 0;
+
+            let tongTien =
+                giaTour * soNguoi;
+
+                   document.getElementById("tongTienHidden").value = tongTien;
+
+        tongTienInput.value =
+            tongTien.toLocaleString('vi-VN') + ' đ';
+        }
+
+        if (soNguoiInput) {
+
+            soNguoiInput.addEventListener(
+                "input",
+                tinhTongTien
+            );
+
+            tinhTongTien();
+        }
+
+                document.addEventListener("DOMContentLoaded", function () {
+
+            // BUTTON THÁNG
+
+            const monthButtons =
+                document.querySelectorAll(".month-btn");
+
+            const monthContents =
+                document.querySelectorAll(".month-content");
+
+            monthButtons.forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    // reset active button
+
+                    monthButtons.forEach(btn =>
+                        btn.classList.remove("active"));
+
+                    // ẩn toàn bộ content
+
+                    monthContents.forEach(content =>
+                        content.classList.remove("active"));
+
+                    // active button
+
+                    this.classList.add("active");
+
+                    // hiện content
+
+                    const target =
+                        this.getAttribute("data-target");
+
+                    const targetContent =
+                        document.getElementById(target);
+
+                    if(targetContent){
+
+                        targetContent.classList.add("active");
+                    }
+
+                });
+
+            });
+
+        });
+
+        // CHỌN NGÀY
+
+        const dateCards =
+            document.querySelectorAll(".tour-date-card");
+
+        const ngayKhoiHanhInput =
+            document.getElementById("ngayKhoiHanhInput");
+                const selectedDateText =
+        document.getElementById("selectedDateText");
+
+        dateCards.forEach(card => {
+
+            card.addEventListener("click", function () {
+
+                dateCards.forEach(x =>
+                    x.classList.remove("selected"));
+
+                this.classList.add("selected");
+
+                const selectedDate =
+                    this.getAttribute("data-date");
+
+                ngayKhoiHanhInput.value =
+                    selectedDate;
+                            const date = new Date(selectedDate);
+
+        selectedDateText.innerHTML =
+            date.toLocaleDateString('vi-VN');
+
+            });
+
+        });
+
+    </script>
+
+
+}

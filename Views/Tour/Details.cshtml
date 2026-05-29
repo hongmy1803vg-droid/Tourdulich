@@ -1,0 +1,245 @@
+﻿@model QUANLYDULICH.Models.Tour
+
+@{
+    ViewData["Title"] = "Chi tiết Tour";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        font-family: Arial;
+    }
+
+    .wrapper {
+        max-width: 1000px;
+        margin: 40px auto;
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    /* SLIDER 1 ẢNH */
+    .slider-container {
+        position: relative;
+        width: 100%;
+        height: 420px;
+        overflow: hidden;
+    }
+
+    .main-img {
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+    }
+
+    .nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0,0,0,0.5);
+        color: white;
+        border: none;
+        font-size: 28px;
+        padding: 10px 15px;
+        cursor: pointer;
+        border-radius: 50%;
+    }
+
+        .nav:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+    .left {
+        left: 10px;
+    }
+
+    .right {
+        right: 10px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .price {
+        color: #ff5a5f;
+        font-size: 22px;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    .block {
+        background: #f8f9fa;
+        padding: 15px;
+        margin-top: 15px;
+        border-radius: 10px;
+    }
+
+    .btns {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 8px 15px;
+        border-radius: 6px;
+        color: white;
+        text-decoration: none;
+    }
+
+    .back {
+        background: gray;
+    }
+
+    .edit {
+        background: #0d6efd;
+    }
+</style>
+
+<div class="wrapper">
+
+    <div class="card">
+
+        <!-- SLIDER 1 ẢNH + NÚT -->
+        <div class="slider-container">
+
+            <button class="nav left" onclick="prevImage()">❮</button>
+
+            <img id="mainImage"
+                 class="main-img"
+                 src="@(Model.TourImages != null && Model.TourImages.Any()
+                                     ? Model.TourImages.First().ImageUrl
+                                     : Model.HinhAnh)" />
+
+            <button class="nav right" onclick="nextImage()">❯</button>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <div class="title">@Model.TenTour</div>
+
+            <div class="price">
+                💰 @Model.Gia.ToString("N0") VND
+            </div>
+
+            <div class="block">
+                📍 <b>Địa điểm:</b> @Model.DiaDiem <br />
+                🧭 <b>Loại tour:</b> @Model.LoaiTour <br />
+                🛂 <b>Visa:</b> @(Model.YeuCauVisa ? "Có" : "Không")
+            </div>
+
+            <div class="block">
+                <h4>📝 Mô tả</h4>
+                <p>@Model.MoTa</p>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header p-0">
+                    <button class="btn btn-primary w-100 text-start p-3 font-weight-bold"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#collapseLichTrinh"
+                            aria-expanded="false"
+                            aria-controls="collapseLichTrinh">
+                        📅 Lịch trình Tour Chi Tiết
+                    </button>
+                </div>
+
+                <div id="collapseLichTrinh" class="collapse">
+                    <div class="card-body bg-light">
+                        @if (Model.TourSchedule != null && Model.TourSchedule.Any())
+                        {
+                            <div class="timeline ps-2">
+                                @foreach (var schedule in Model.TourSchedule)
+                                {
+                                    <div class="schedule-item mb-4 border-start border-primary border-3 ps-3">
+                                        <h5 class="text-primary font-weight-bold mb-1">@schedule.TieuDe</h5>
+
+                                        @if (schedule.Ngay.HasValue)
+                                        {
+                                            <p class="text-muted small mb-2">
+                                                ⏱ <em>Thời gian: @schedule.Ngay.Value.ToString("dd/MM/yyyy HH:mm")</em>
+                                            </p>
+                                        }
+
+                                        <p class="text-dark mb-0" style="white-space: pre-line;">@schedule.NoiDung</p>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-danger mb-0">Tour này hiện chưa cập nhật lịch trình chi tiết.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="block">
+                <h4>🛂 Visa</h4>
+                <p>@Model.ThongTinVisa</p>
+            </div>
+
+            <div class="btns">
+                <a asp-action="Index" class="btn back">← Quay lại</a>
+                <a asp-action="Edit" asp-route-id="@Model.TourId" class="btn edit">Sửa</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT SLIDER -->
+<script>
+    let images = [];
+
+    @if (Model.TourImages != null && Model.TourImages.Any())
+    {
+            <text>
+            images = [
+                @foreach (var img in Model.TourImages)
+                {
+                        @: "@img.ImageUrl",
+                }
+            ];
+            </text>
+    }
+    else
+    {
+            <text>
+            images = ["@Model.HinhAnh"];
+            </text>
+    }
+
+   
+
+    function showImage(index) {
+        if (index < 0) index = images.length - 1;
+        if (index >= images.length) index = 0;
+
+        currentIndex = index;
+        document.getElementById("mainImage").src = images[currentIndex];
+    }
+
+    function nextImage() {
+        showImage(currentIndex + 1);
+    }
+
+    function prevImage() {
+        showImage(currentIndex - 1);
+    }
+</script>

@@ -1,0 +1,39 @@
+﻿@model QUANLYDULICH.Models.DatTour
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-5 rounded-4 text-center">
+
+        <h1 class="text-success mb-4">
+            🎉 Đặt tour thành công
+        </h1>
+
+        <h4>@Model.Tour?.TenTour</h4>
+
+        <p class="mt-3">
+            Mã đặt tour:
+            <strong>@Model.MaDatTour</strong>
+        </p>
+
+        <p>
+            Tổng tiền:
+            <strong class="text-danger">
+                @Model.TongTien.ToString("N0") đ
+            </strong>
+        </p>
+
+        <p>
+            Trạng thái:
+            @Model.TrangThai
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-primary mt-4">
+
+            Về trang chủ
+        </a>
+
+    </div>
+
+</div>

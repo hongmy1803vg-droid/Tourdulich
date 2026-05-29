@@ -1,0 +1,89 @@
+﻿@model QUANLYDULICH.Models.Tour
+
+@{
+    ViewData["Title"] = "Chỉnh sửa Tour";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h3>✏️ Chỉnh sửa Tour</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form asp-action="Edit" method="post">
+
+                <input type="hidden" asp-for="TourId" />
+
+                <div class="row">
+
+                    <!-- LEFT -->
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+                            <label>Tên Tour</label>
+                            <input asp-for="TenTour" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Địa điểm</label>
+                            <input asp-for="DiaDiem" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Loại Tour</label>
+                            <input asp-for="LoaiTour" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Giá</label>
+                            <input asp-for="Gia" class="form-control" />
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input asp-for="YeuCauVisa" class="form-check-input" />
+                            <label class="form-check-label">Yêu cầu Visa</label>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="col-md-6">
+
+                        <div class="mb-3">
+                            <label>Mô tả</label>
+                            <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Lịch trình</label>
+                            <textarea asp-for="LichTrinh" class="form-control" rows="5"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Thông tin chi tiết</label>
+                            <textarea asp-for="ThongTinChiTiet" class="form-control" rows="4"></textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-success">
+                        💾 Lưu thay đổi
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Quay lại
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
